@@ -1,107 +1,44 @@
 [
     {
         "id": 1,
-        "question": "What is Retrieval-Augmented Generation (RAG)?",
-        "expected_answer": "RAG is a technique that combines information retrieval with text generation. It retrieves relevant document passages and uses them as context for a language model to generate grounded, accurate answers.",
-        "source_doc": "rag_overview.pdf",
-        "source_passage": "Retrieval-Augmented Generation (RAG) combines a retrieval mechanism with a generative model, allowing the system to ground its responses in actual document content."
+        "question": "Which embeddings obtain better results dense or sparse?",
+        "expected_answer": "Dense embeddings obtain better results than sparse embeddings.",
+        "source_doc": "PAN2025.pdf",
+        "source_passage": "Dense embeddings obtain a +5.4 points absolute advantage on the held-out test set."
     },
     {
         "id": 2,
-        "question": "What are the main components of a RAG pipeline?",
-        "expected_answer": "The main components are: document ingestion, text chunking, indexing (vector or keyword-based), retrieval of relevant chunks, and answer generation using an LLM.",
-        "source_doc": "rag_overview.pdf",
-        "source_passage": "A RAG pipeline consists of five stages: ingest, chunk, index, retrieve, and generate."
+        "question": "What is the model with highest computational cost?",
+        "expected_answer": "The model with the highest computational cost is the Bert model.",
+        "source_doc": "PAN2025_Assignment_2.pdf",
+        "source_passage": "While BERT delivers the highest accuracy, its deployment cost is immense: it requires 3.5GB of VRAM and infers significantly slower than the Logistic Regression model."
     },
     {
         "id": 3,
-        "question": "What is the purpose of chunking in a RAG system?",
-        "expected_answer": "Chunking splits large documents into smaller, retrievable units that can be individually indexed and searched. This improves retrieval precision since the search engine can match queries to specific passages rather than entire documents.",
-        "source_doc": "rag_overview.pdf",
-        "source_passage": "Chunking divides documents into smaller segments, enabling more precise retrieval of relevant information."
+        "question": "What preprocessing is applied to the texts?",
+        "expected_answer": "All text is lower-cased, non-alphabetic characters are removed, English stop-words (NLTK) are discarded, and tokens are lemmatised with WordNetLemmatizer.",
+        "source_doc": "PAN2025.pdf",
+        "source_passage": "Preprocessing. All text is lower-cased, non-alphabetic characters are removed, English stop-words (NLTK) are discarded, and tokens are lemmatised with WordNetLemmatizer."
     },
     {
         "id": 4,
-        "question": "What is a bi-encoder retrieval model?",
-        "expected_answer": "A bi-encoder is a neural retrieval model that encodes queries and document chunks into dense vector representations independently. Relevance is computed as the cosine similarity between the query vector and each chunk vector.",
-        "source_doc": "rag_overview.pdf",
-        "source_passage": "Bi-encoders encode queries and documents separately into dense vectors, enabling efficient approximate nearest neighbor search."
+        "question": "What Bert model is used?",
+        "expected_answer": "The Bert model used is the BERT-base-uncased model.",
+        "source_doc": "PAN2025_Assignment_2.pdf",
+        "source_passage": "Transformer (BERT): Wefine-tune the pre-trained bert-base-uncased model from Hugging Face."
     },
     {
         "id": 5,
-        "question": "Why is grounding important in RAG systems?",
-        "expected_answer": "Grounding ensures that the LLM's answer is based on actual retrieved document content rather than hallucinated information. This improves factual accuracy and allows users to verify claims against source passages.",
-        "source_doc": "rag_overview.pdf",
-        "source_passage": "Grounding constrains the language model to generate answers supported by retrieved evidence, reducing hallucination."
+        "question": "Who are the authors of the paper?",
+        "expected_answer": "The authors of the paper are Eneko Isturitz Sesma, Lander Jimenez Nadales and Unai Lalana Morales.",
+        "source_doc": "PAN2025_Assignment_2.pdf",
+        "source_passage": "Eneko Isturitz Sesma, Lander Jimenez Nadales Unai Lalana Morales"
     },
     {
         "id": 6,
-        "question": "What is the difference between sparse and dense retrieval?",
-        "expected_answer": "Sparse retrieval (e.g., BM25, TF-IDF) matches documents based on exact keyword overlap. Dense retrieval uses neural embeddings to capture semantic similarity, enabling matching even when different words are used to express the same concept.",
-        "source_doc": "rag_overview.pdf",
-        "source_passage": "Sparse methods like BM25 rely on term frequency, while dense methods use learned embeddings to capture semantic meaning beyond exact word matches."
-    },
-    {
-        "id": 7,
-        "question": "What is MinIO used for in this system?",
-        "expected_answer": "MinIO is an S3-compatible object store used to persist the raw uploaded documents (PDF and DOCX files). It provides reliable file storage independent of the application server.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "MinIO serves as the object storage layer, storing original uploaded documents for retrieval and re-processing."
-    },
-    {
-        "id": 8,
-        "question": "How does the system handle scanned PDFs?",
-        "expected_answer": "The system detects scanned (image-only) PDFs by checking whether the text extraction produces empty results. If no text is extracted from any page, it returns a clear error message informing the user that the PDF appears to be scanned.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "When text extraction yields no content, the system raises a ParserError indicating the PDF may be scanned or image-only."
-    },
-    {
-        "id": 9,
-        "question": "What chunking strategy does the system implement?",
-        "expected_answer": "The system implements recursive splitting: it first splits by paragraphs (double newlines), then by lines, then by sentences, and finally by words if chunks are still too large. Overlap is added between consecutive chunks to preserve context.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "The recursive chunker splits text hierarchically by paragraphs, lines, sentences, and words, with configurable overlap between chunks."
-    },
-    {
-        "id": 10,
-        "question": "What embedding model is used for retrieval?",
-        "expected_answer": "The system uses the all-MiniLM-L6-v2 sentence transformer model to generate dense embeddings for both document chunks and user queries.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "Document chunks and queries are encoded using the all-MiniLM-L6-v2 sentence-transformers model for dense retrieval."
-    },
-    {
-        "id": 11,
-        "question": "How are relevance scores calculated?",
-        "expected_answer": "ChromaDB returns cosine distances (0 = identical, 2 = opposite). The system converts these to similarity scores using the formula: similarity = 1 - (distance / 2), yielding a score between 0 and 1.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "Cosine distances from ChromaDB are converted to similarity scores ranging from 0 to 1."
-    },
-    {
-        "id": 12,
-        "question": "What happens when a user queries with no documents uploaded?",
-        "expected_answer": "The system returns a message stating that no relevant documents were found and suggests the user upload documents first before querying.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "When no context chunks are retrieved, the LLM service returns a message advising the user to upload documents first."
-    },
-    {
-        "id": 13,
-        "question": "What is the purpose of the /health endpoint?",
-        "expected_answer": "The /health endpoint checks connectivity to all backend services (MinIO, ChromaDB, and the LLM server) and returns their individual status along with an overall system health indicator.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "The health endpoint pings MinIO, ChromaDB, and the LLM server to verify all services are operational."
-    },
-    {
-        "id": 14,
-        "question": "What quantized model format does the LLM server use?",
-        "expected_answer": "The LLM server uses GGUF format models, specifically a Q4_K_M quantized version of Mistral-7B-Instruct, served via llama.cpp's llama-server.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "The LLM is served using llama-server with a GGUF-format quantized model file."
-    },
-    {
-        "id": 15,
-        "question": "How does the prompt engineering ensure grounded generation?",
-        "expected_answer": "The prompt instructs the LLM to answer ONLY based on the provided context passages, cite sources using reference numbers, and explicitly state when the context doesn't contain enough information to answer the question.",
-        "source_doc": "architecture.pdf",
-        "source_passage": "The system prompt constrains the model to answer only from provided context and cite source passages using numbered references."
+        "question": "Which metric is used for evaluation?",
+        "expected_answer": "The metric used for evaluation is a composite metric created for this task.",
+        "source_doc": "PAN2025_Assignment_2.pdf",
+        "source_passage": "AN 2025 official scoring scheme, the primary optimisation metric is a composite score: Score = 1/5 AUC+(1−Brier)+F1 +F0.5u +c@1 where c@1rewardsabstention when the system is genuinely uncertain (uncertain band ±0.05 around θ=0.5) [2]. Hyperparam eter grid search is performed over C ∈ {0.01,0.1,1} (sparse) and C ∈ {0.01,0.1,1,10} (dense), all via GridSearchCV."
     }
 ]
