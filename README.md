@@ -102,6 +102,10 @@ cd assignment3
 # 3. Start all services
 docker-compose up --build
 
+# Or 
+docker compose up --build
+
+
 # 4. Wait for all services to be healthy (~1-2 minutes)
 # The Flask API will start once MinIO, ChromaDB, and the LLM are ready
 

@@ -1,21 +1,21 @@
 {
-  "timestamp": "2026-03-23T18:07:53.202426",
-  "num_questions": 6,
+  "timestamp": "2026-03-25T07:50:53.737254",
+  "num_questions": 10,
   "metrics": {
     "k=1": {
-      "hit_rate": 0.6667,
-      "mrr": 0.6667,
-      "precision_at_k": 0.6667
+      "hit_rate": 0.8,
+      "mrr": 0.8,
+      "precision_at_k": 0.8
     },
     "k=3": {
-      "hit_rate": 0.8333,
-      "mrr": 0.7222,
-      "precision_at_k": 0.7222
+      "hit_rate": 0.9,
+      "mrr": 0.85,
+      "precision_at_k": 0.7667
     },
     "k=5": {
-      "hit_rate": 0.8333,
-      "mrr": 0.7222,
-      "precision_at_k": 0.7333
+      "hit_rate": 0.9,
+      "mrr": 0.85,
+      "precision_at_k": 0.72
     }
   },
   "qualitative_analysis": {
@@ -26,9 +26,9 @@
         "retrieved_sources": [
           "PAN2025.pdf",
           "PAN2025.pdf",
-          "PAN2025.pdf"
+          "PAN2025_Assignment_2.pdf"
         ],
-        "generated_answer_preview": "Based on the provided context, the dense embeddings (Word2Vec) obtain better results compared to the sparse embeddings (TF-IDF). This is evident from the comparison of the test scores in the tables [1",
+        "generated_answer_preview": "The LLM took too long to respond. Please try a shorter question.",
         "explanation": "The correct source document was retrieved in the top-3 results."
       },
       {
@@ -77,77 +77,77 @@
       "expected_answer": "Dense embeddings obtain better results than sparse embeddings.",
       "source_doc": "PAN2025.pdf",
       "source_passage": "Dense embeddings obtain a +5.4 points absolute advantage on the held-out test set.",
-      "generated_answer": "Based on the provided context, the dense embeddings (Word2Vec) obtain better results compared to the sparse embeddings (TF-IDF). This is evident from the comparison of the test scores in the tables [1], [2], [7], and [8]. In these tables, the dense Word2Vec model consistently achieves higher scores than the sparse TF-IDF model. For example, in table [1], the LR+Word2Vec (dense) model has a test score of 0.910, while the LR+TF-IDF (sparse) model has a test score of 0.856. Similarly, in table [7], the dense Word2Vec model has a test score of 0.910, while the sparse TF-IDF model has a test score of 0.856.",
+      "generated_answer": "The LLM took too long to respond. Please try a shorter question.",
       "sources": [
         {
           "chunk_index": 5,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.7084,
           "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6844,
+          "text": "core\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 MethodologyAddingbigramsimprovesthecompositescoreby+1.7points,\nPreprocessing. Alltextislower-cased,non-alphabeticchar- confirmingthatshortphrasalpatterns(e.g.notably,geq,leq)\nactersareremoved,Englishstop-words(NLTK)arediscarded, arediscriminativecuesbetweenAIandhumantext.\nand tokens are lemmatised with WordNetLemmatizer.\nThisconstitutesthecleanconditionusedinallexperiments.\n3.2 Sparsevs.Dense\nFeature representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:"
+        },
+        {
+          "chunk_index": 2,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6471,
+          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
+        },
+        {
+          "chunk_index": 6,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6461,
+          "text": "cRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g.viagridsearch. latent word co-occurrence patterns of AI prose). The slight\n• Dense (Word2Vec). A custom Word2Vec model generalisationgapofthesparsemodel(0.862→0.856)versus\n(vector_size=100, window=5, min_count=2, the dense model (0.879 → 0.910) suggests the Word2Vec\nseed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n1"
+        },
+        {
+          "chunk_index": 0,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6416,
+          "text": "Generative AI Authorship Verification:\nSparse vs. Dense Text Representations\nfor the PAN 2025 Voight-Kampff Task\nAssignment1–TextClassification\nEnekoIsturitzSesma,LanderJimenezNadales\nUnaiLalanaMorales\nFebruary2026\n1 Task & Dataset\nvectorsareobtainedbyaveragingallwordembeddings.\nClassifier: Logistic Regression with C tuned via grid\nThisworkaddressesthePAN2025Voight-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-"
+        },
+        {
+          "chunk_index": 7,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.641,
+          "text": "seed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n14 Error Analysis\ndonotgeneralisetoscientificsub-disciplines,whereAI-\ngeneratedandhumantextsharethesamevocabularyand\n4.1 ConfusionMatrix(Sparse) jargon.\n2. “Multi-CoreProcessorSchedulingwithRespectto...” –\nThe confusion matrix for the best sparse model (TF-IDF bi-\nCause: formalcomputer-scienceterminology. Computer-\ngrams,C={best},testset)isshowninFigure1. Thedomi-\nsystempapersusedry,formaltextthatoverlapsstrongly\nnanterrorisFalseNegatives: AI-generatedtextsmisclassified"
         },
         {
           "chunk_index": 5,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.7084,
-          "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
-        },
-        {
-          "chunk_index": 4,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6844,
-          "text": "core\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 MethodologyAddingbigramsimprovesthecompositescoreby+1.7points,\nPreprocessing. Alltextislower-cased,non-alphabeticchar- confirmingthatshortphrasalpatterns(e.g.notably,geq,leq)\nactersareremoved,Englishstop-words(NLTK)arediscarded, arediscriminativecuesbetweenAIandhumantext.\nand tokens are lemmatised with WordNetLemmatizer.\nThisconstitutesthecleanconditionusedinallexperiments.\n3.2 Sparsevs.Dense\nFeature representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:"
-        },
-        {
-          "chunk_index": 4,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6844,
-          "text": "core\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 MethodologyAddingbigramsimprovesthecompositescoreby+1.7points,\nPreprocessing. Alltextislower-cased,non-alphabeticchar- confirmingthatshortphrasalpatterns(e.g.notably,geq,leq)\nactersareremoved,Englishstop-words(NLTK)arediscarded, arediscriminativecuesbetweenAIandhumantext.\nand tokens are lemmatised with WordNetLemmatizer.\nThisconstitutesthecleanconditionusedinallexperiments.\n3.2 Sparsevs.Dense\nFeature representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:"
-        },
-        {
-          "chunk_index": 2,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6471,
-          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
+          "relevance_score": 0.6322,
+          "text": "top- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT modeldemonstrates strong performance even at lower data\nNeuralArchitectures. Weimplementtwodistinctneu-\nregimes(25%)duetoitspre-trainedknowledge. Con-\nralparadigms:\nversely, the LSTM requires significantly more data to\napproachbertperformance,confirmingthattrainingre-\n• Recurrent Model (LSTM): A custom PyTorch\ncurrentmodelsfromscratchisdata-hungry.\nimplementation featuring an embedding layer\n(dim=100),aLongShort-TermMemorynetwork\n(hidden_dim=128),andafullyconnectedclas-\n3.3 AblationStudies"
         },
         {
-          "chunk_index": 2,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "chunk_index": 3,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6471,
-          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
+          "relevance_score": 0.6318,
+          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
         },
         {
-          "chunk_index": 6,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
+          "chunk_index": 8,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
-          "relevance_score": 0.6461,
-          "text": "cRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g.viagridsearch. latent word co-occurrence patterns of AI prose). The slight\n• Dense (Word2Vec). A custom Word2Vec model generalisationgapofthesparsemodel(0.862→0.856)versus\n(vector_size=100, window=5, min_count=2, the dense model (0.879 → 0.910) suggests the Word2Vec\nseed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n1"
+          "relevance_score": 0.6282,
+          "text": "apersusedry,formaltextthatoverlapsstrongly\nnanterrorisFalseNegatives: AI-generatedtextsmisclassifiedwith AI-generated text patterns. This is a domain-\nas human-written. This gap is consistent with the literature:\nambiguityfailure.\nhighlypolished,style-obfuscatedAItextislexicallyindistin-\n3. “Critical behavior of density of states near Fe...” –\nguishable from academic human text. As would be deeply\nCause: physics/mathsheavynotation. Densemathemati-\nexplainedinthequalitativefailureanalysis.\ncalcontentconfusesthemodel:bothAIandhumanswrite\nwithsimilarformalism."
         },
         {
-          "chunk_index": 6,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "chunk_index": 10,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
-          "relevance_score": 0.6461,
-          "text": "cRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g.viagridsearch. latent word co-occurrence patterns of AI prose). The slight\n• Dense (Word2Vec). A custom Word2Vec model generalisationgapofthesparsemodel(0.862→0.856)versus\n(vector_size=100, window=5, min_count=2, the dense model (0.879 → 0.910) suggests the Word2Vec\nseed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n1"
-        },
-        {
-          "chunk_index": 0,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6416,
-          "text": "Generative AI Authorship Verification:\nSparse vs. Dense Text Representations\nfor the PAN 2025 Voight-Kampff Task\nAssignment1–TextClassification\nEnekoIsturitzSesma,LanderJimenezNadales\nUnaiLalanaMorales\nFebruary2026\n1 Task & Dataset\nvectorsareobtainedbyaveragingallwordembeddings.\nClassifier: Logistic Regression with C tuned via grid\nThisworkaddressesthePAN2025Voight-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-"
-        },
-        {
-          "chunk_index": 0,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6416,
-          "text": "Generative AI Authorship Verification:\nSparse vs. Dense Text Representations\nfor the PAN 2025 Voight-Kampff Task\nAssignment1–TextClassification\nEnekoIsturitzSesma,LanderJimenezNadales\nUnaiLalanaMorales\nFebruary2026\n1 Task & Dataset\nvectorsareobtainedbyaveragingallwordembeddings.\nClassifier: Logistic Regression with C tuned via grid\nThisworkaddressesthePAN2025Voight-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-"
+          "relevance_score": 0.6268,
+          "text": "names (“LSTM”, “Bi-Encoder”) may cause the LR to\nmisinterpretthesource,likelybecausesuchterminologyco-occurswithAI-generatedcontentinthetrainingdata.\nAllfivecasesinvolvedomainshiftorlexicalambiguity: con-\ntextswherestylisticmarkersofAIauthorshipcoincidewith\nhumanexpertwriting. Noneinvolvesarcasmornegation(the\ncorpus is academic), but obfuscation via highly specialised\nvocabularyistheprimarychallenge.\nFigure1: Confusionmatrix–Sparse(TF-IDFbigrams+LR)\nontestset. Truelabel: True=AI,False=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeatures"
         }
       ]
     },
@@ -161,73 +161,73 @@
       "sources": [
         {
           "chunk_index": 2,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6848,
-          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
-        },
-        {
-          "chunk_index": 2,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.6848,
           "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
         },
         {
           "chunk_index": 15,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6604,
-          "text": "con-\nwe propose...\" or \"Specifically, this model is equipped strainedbydatasetsizeandtrainingtime.\n2Practically,whiledeeplearningpushesthestate-of-the-\nartingenerativeAIdetection,the∼10KparameterBase-\nline remains a highly robust, eco-friendly alternative.\nFutureiterationsshouldexploreparameter-efficientfine-\ntuning (PEFT) like LoRA to bridge the gap between\nBERT’saccuracyandtheBaseline’sefficiency.\n3"
-        },
-        {
-          "chunk_index": 15,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.6604,
           "text": "con-\nwe propose...\" or \"Specifically, this model is equipped strainedbydatasetsizeandtrainingtime.\n2Practically,whiledeeplearningpushesthestate-of-the-\nartingenerativeAIdetection,the∼10KparameterBase-\nline remains a highly robust, eco-friendly alternative.\nFutureiterationsshouldexploreparameter-efficientfine-\ntuning (PEFT) like LoRA to bridge the gap between\nBERT’saccuracyandtheBaseline’sefficiency.\n3"
         },
         {
           "chunk_index": 3,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6524,
-          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
-        },
-        {
-          "chunk_index": 3,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.6524,
           "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
         },
         {
           "chunk_index": 8,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.6482,
           "text": "malcontrol...\"\n(specificallytheSIRmodelequations).\n• \"LinearBoltzmann-likeequation... describingnon-Figure1: Performancevs. TrainingSizeforBaseline,\nclassicalparticletransport...\"\nLSTM,andBERT.\nTheintroductionoftheseerrorssuggestsaspecific\"brit-\ntleness\"inthetransformermodelwhenfacedwithLATEX-\nModel Configuration ValScore heavycontentandsymboliclogic. Inthesesamples,the\npresence of equations (e.g., S˙(t),βI(t)) and rigorous\nLSTM Unidirectional 0.8339\nvariabledefinitionsseemsto\"mask\"thestylisticsigna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453"
-        },
-        {
-          "chunk_index": 8,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6482,
-          "text": "malcontrol...\"\n(specificallytheSIRmodelequations).\n• \"LinearBoltzmann-likeequation... describingnon-Figure1: Performancevs. TrainingSizeforBaseline,\nclassicalparticletransport...\"\nLSTM,andBERT.\nTheintroductionoftheseerrorssuggestsaspecific\"brit-\ntleness\"inthetransformermodelwhenfacedwithLATEX-\nModel Configuration ValScore heavycontentandsymboliclogic. Inthesesamples,the\npresence of equations (e.g., S˙(t),βI(t)) and rigorous\nLSTM Unidirectional 0.8339\nvariabledefinitionsseemsto\"mask\"thestylisticsigna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453"
-        },
-        {
-          "chunk_index": 13,
-          "doc_id": "f2d14099-5f5d-4914-bd26-a8c39ac9f787",
-          "filename": "Fraudulent_Transaction_Detection.pdf",
-          "relevance_score": 0.6451,
-          "text": "nd facilitated collaborative analysis.\nFigure 1: MLflow dashboard showing multiple experiment runs\n3(a) XGBoost Feature Importance (b) TabNet Feature Importance\nFigure 2: Feature importance graphs\n7 Results and Model Comparison\nAcross all experiments, XGBoost consistently achieved higher PR-AUC, Precision, Recall and\nF1-score than TabNet, while also requiring significantly less training time and computational\nresources.\nTable 1: Model performance comparison\nModel PR-AUC Precision Recall F1-score\nXGBoost 0.98 1.00 0.96 0.98\nTabNet 0.98 0.98 0.95 0.96\n8 Threshold Optimization"
         },
         {
           "chunk_index": 5,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.6348,
           "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6345,
+          "text": "isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from theAssignment 1 baseline to understand their qualitative Model Params Train(s) Inf.(ex/s) GPU(MB)\nbehavior: LR+W2V ∼10K <10 VeryHigh 0\nLSTM 19,421,234 2130.51 534.52 ∼450\nBERT 109,483,778 9825.34 143.65 ∼3500\nFixedbyNeuralModels: TheBERTmodeldemon-\nstrated a superior ability to correctly classify AI-\nTable2: Computationalcostacrossarchitectures.\ngenerated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthe"
+        },
+        {
+          "chunk_index": 12,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6288,
+          "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6287,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
+        },
+        {
+          "chunk_index": 5,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6142,
+          "text": "top- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT modeldemonstrates strong performance even at lower data\nNeuralArchitectures. Weimplementtwodistinctneu-\nregimes(25%)duetoitspre-trainedknowledge. Con-\nralparadigms:\nversely, the LSTM requires significantly more data to\napproachbertperformance,confirmingthattrainingre-\n• Recurrent Model (LSTM): A custom PyTorch\ncurrentmodelsfromscratchisdata-hungry.\nimplementation featuring an embedding layer\n(dim=100),aLongShort-TermMemorynetwork\n(hidden_dim=128),andafullyconnectedclas-\n3.3 AblationStudies"
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6074,
+          "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
         }
       ]
     },
@@ -241,73 +241,73 @@
       "sources": [
         {
           "chunk_index": 8,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.7131,
-          "text": "apersusedry,formaltextthatoverlapsstrongly\nnanterrorisFalseNegatives: AI-generatedtextsmisclassifiedwith AI-generated text patterns. This is a domain-\nas human-written. This gap is consistent with the literature:\nambiguityfailure.\nhighlypolished,style-obfuscatedAItextislexicallyindistin-\n3. “Critical behavior of density of states near Fe...” –\nguishable from academic human text. As would be deeply\nCause: physics/mathsheavynotation. Densemathemati-\nexplainedinthequalitativefailureanalysis.\ncalcontentconfusesthemodel:bothAIandhumanswrite\nwithsimilarformalism."
-        },
-        {
-          "chunk_index": 8,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.7131,
           "text": "apersusedry,formaltextthatoverlapsstrongly\nnanterrorisFalseNegatives: AI-generatedtextsmisclassifiedwith AI-generated text patterns. This is a domain-\nas human-written. This gap is consistent with the literature:\nambiguityfailure.\nhighlypolished,style-obfuscatedAItextislexicallyindistin-\n3. “Critical behavior of density of states near Fe...” –\nguishable from academic human text. As would be deeply\nCause: physics/mathsheavynotation. Densemathemati-\nexplainedinthequalitativefailureanalysis.\ncalcontentconfusesthemodel:bothAIandhumanswrite\nwithsimilarformalism."
         },
         {
           "chunk_index": 12,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.7101,
           "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
+        },
+        {
+          "chunk_index": 14,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6813,
+          "text": "s.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysisThefivemisclassifiedexamplesretrievedfromthetestset(all\nFalse Negatives: true susp predicted as src) are reported\nbelow:\n1. “Constrainingnuclearstarclusterformationusing...”–\nCause: specialisedastrophysicsvocabulary. Thetextis\nhighlytechnicalanddomain-specific;themodel’sfeatures\n2"
+        },
+        {
+          "chunk_index": 6,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6638,
+          "text": "cRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g.viagridsearch. latent word co-occurrence patterns of AI prose). The slight\n• Dense (Word2Vec). A custom Word2Vec model generalisationgapofthesparsemodel(0.862→0.856)versus\n(vector_size=100, window=5, min_count=2, the dense model (0.879 → 0.910) suggests the Word2Vec\nseed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n1"
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6628,
+          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.662,
+          "text": "core\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 MethodologyAddingbigramsimprovesthecompositescoreby+1.7points,\nPreprocessing. Alltextislower-cased,non-alphabeticchar- confirmingthatshortphrasalpatterns(e.g.notably,geq,leq)\nactersareremoved,Englishstop-words(NLTK)arediscarded, arediscriminativecuesbetweenAIandhumantext.\nand tokens are lemmatised with WordNetLemmatizer.\nThisconstitutesthecleanconditionusedinallexperiments.\n3.2 Sparsevs.Dense\nFeature representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:"
+        },
+        {
+          "chunk_index": 7,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6564,
+          "text": "seed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n14 Error Analysis\ndonotgeneralisetoscientificsub-disciplines,whereAI-\ngeneratedandhumantextsharethesamevocabularyand\n4.1 ConfusionMatrix(Sparse) jargon.\n2. “Multi-CoreProcessorSchedulingwithRespectto...” –\nThe confusion matrix for the best sparse model (TF-IDF bi-\nCause: formalcomputer-scienceterminology. Computer-\ngrams,C={best},testset)isshowninFigure1. Thedomi-\nsystempapersusedry,formaltextthatoverlapsstrongly\nnanterrorisFalseNegatives: AI-generatedtextsmisclassified"
         },
         {
           "chunk_index": 12,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.7101,
-          "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6554,
+          "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
         },
         {
-          "chunk_index": 14,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6813,
-          "text": "s.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysisThefivemisclassifiedexamplesretrievedfromthetestset(all\nFalse Negatives: true susp predicted as src) are reported\nbelow:\n1. “Constrainingnuclearstarclusterformationusing...”–\nCause: specialisedastrophysicsvocabulary. Thetextis\nhighlytechnicalanddomain-specific;themodel’sfeatures\n2"
-        },
-        {
-          "chunk_index": 14,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6813,
-          "text": "s.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysisThefivemisclassifiedexamplesretrievedfromthetestset(all\nFalse Negatives: true susp predicted as src) are reported\nbelow:\n1. “Constrainingnuclearstarclusterformationusing...”–\nCause: specialisedastrophysicsvocabulary. Thetextis\nhighlytechnicalanddomain-specific;themodel’sfeatures\n2"
-        },
-        {
-          "chunk_index": 6,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6638,
-          "text": "cRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g.viagridsearch. latent word co-occurrence patterns of AI prose). The slight\n• Dense (Word2Vec). A custom Word2Vec model generalisationgapofthesparsemodel(0.862→0.856)versus\n(vector_size=100, window=5, min_count=2, the dense model (0.879 → 0.910) suggests the Word2Vec\nseed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n1"
-        },
-        {
-          "chunk_index": 6,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6638,
-          "text": "cRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g.viagridsearch. latent word co-occurrence patterns of AI prose). The slight\n• Dense (Word2Vec). A custom Word2Vec model generalisationgapofthesparsemodel(0.862→0.856)versus\n(vector_size=100, window=5, min_count=2, the dense model (0.879 → 0.910) suggests the Word2Vec\nseed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n1"
+          "chunk_index": 4,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6508,
+          "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
         },
         {
           "chunk_index": 13,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6628,
-          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
-        },
-        {
-          "chunk_index": 13,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6628,
-          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6456,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
         }
       ]
     },
@@ -321,73 +321,73 @@
       "sources": [
         {
           "chunk_index": 4,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.7625,
-          "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
-        },
-        {
-          "chunk_index": 4,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.7625,
           "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
         },
         {
           "chunk_index": 11,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.7571,
-          "text": "isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from theAssignment 1 baseline to understand their qualitative Model Params Train(s) Inf.(ex/s) GPU(MB)\nbehavior: LR+W2V ∼10K <10 VeryHigh 0\nLSTM 19,421,234 2130.51 534.52 ∼450\nBERT 109,483,778 9825.34 143.65 ∼3500\nFixedbyNeuralModels: TheBERTmodeldemon-\nstrated a superior ability to correctly classify AI-\nTable2: Computationalcostacrossarchitectures.\ngenerated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthe"
-        },
-        {
-          "chunk_index": 11,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.7571,
           "text": "isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from theAssignment 1 baseline to understand their qualitative Model Params Train(s) Inf.(ex/s) GPU(MB)\nbehavior: LR+W2V ∼10K <10 VeryHigh 0\nLSTM 19,421,234 2130.51 534.52 ∼450\nBERT 109,483,778 9825.34 143.65 ∼3500\nFixedbyNeuralModels: TheBERTmodeldemon-\nstrated a superior ability to correctly classify AI-\nTable2: Computationalcostacrossarchitectures.\ngenerated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthe"
         },
         {
           "chunk_index": 5,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.7539,
-          "text": "top- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT modeldemonstrates strong performance even at lower data\nNeuralArchitectures. Weimplementtwodistinctneu-\nregimes(25%)duetoitspre-trainedknowledge. Con-\nralparadigms:\nversely, the LSTM requires significantly more data to\napproachbertperformance,confirmingthattrainingre-\n• Recurrent Model (LSTM): A custom PyTorch\ncurrentmodelsfromscratchisdata-hungry.\nimplementation featuring an embedding layer\n(dim=100),aLongShort-TermMemorynetwork\n(hidden_dim=128),andafullyconnectedclas-\n3.3 AblationStudies"
-        },
-        {
-          "chunk_index": 5,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.7539,
           "text": "top- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT modeldemonstrates strong performance even at lower data\nNeuralArchitectures. Weimplementtwodistinctneu-\nregimes(25%)duetoitspre-trainedknowledge. Con-\nralparadigms:\nversely, the LSTM requires significantly more data to\napproachbertperformance,confirmingthattrainingre-\n• Recurrent Model (LSTM): A custom PyTorch\ncurrentmodelsfromscratchisdata-hungry.\nimplementation featuring an embedding layer\n(dim=100),aLongShort-TermMemorynetwork\n(hidden_dim=128),andafullyconnectedclas-\n3.3 AblationStudies"
         },
         {
           "chunk_index": 0,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.7499,
-          "text": "Generative AI Authorship Verification:\nNeural Sequence Models for the PAN 2025 Voight-Kampff\nTask\nAssignment2–NeuralSequenceModels\nEnekoIsturitzSesma,LanderJimenezNadales&UnaiLalanaMorales\nMarch2026\n1 Introduction\n• Transformer(BERT):Wefine-tunethepre-trained\nbert-base-uncased model from Hugging-\nThisworkextendsourbaselinefromAssignment1for Face. The [CLS] token embedding is passed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learning"
-        },
-        {
-          "chunk_index": 0,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.7499,
           "text": "Generative AI Authorship Verification:\nNeural Sequence Models for the PAN 2025 Voight-Kampff\nTask\nAssignment2–NeuralSequenceModels\nEnekoIsturitzSesma,LanderJimenezNadales&UnaiLalanaMorales\nMarch2026\n1 Introduction\n• Transformer(BERT):Wefine-tunethepre-trained\nbert-base-uncased model from Hugging-\nThisworkextendsourbaselinefromAssignment1for Face. The [CLS] token embedding is passed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learning"
         },
         {
           "chunk_index": 9,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.7478,
           "text": "igna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453both follow strict formal constraints when describing\nBERT Unfrozen(Fine-tuned) 0.9071\nmathematics,theneuralmodel’sdeeperrepresentation\nBidirectionalityintheLSTMyieldeda+0.0007improve- may over-rely on the technical content rather than the\nment,provingthataccessingfuturetokencontextisben- underlyinggenerativestyle,leadingtoamisclassification\neficial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-"
         },
         {
-          "chunk_index": 9,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "chunk_index": 14,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.7478,
-          "text": "igna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453both follow strict formal constraints when describing\nBERT Unfrozen(Fine-tuned) 0.9071\nmathematics,theneuralmodel’sdeeperrepresentation\nBidirectionalityintheLSTMyieldeda+0.0007improve- may over-rely on the technical content rather than the\nment,provingthataccessingfuturetokencontextisben- underlyinggenerativestyle,leadingtoamisclassification\neficial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-"
+          "relevance_score": 0.7331,
+          "text": "writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,cessfully identified subtle, long-range stylistic depen- successfully overcoming complex domain-shift errors\ndencies. For instance, the systematic use of complex presentinourAssignment1baseline. However,training\nconnectivestructures(e.g.,\"Furthermore,basedonLD, an LSTM from scratch proved less competitive, con-\nwe propose...\" or \"Specifically, this model is equipped strainedbydatasetsizeandtrainingtime.\n2"
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7268,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
+        },
+        {
+          "chunk_index": 3,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7237,
+          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
+        },
+        {
+          "chunk_index": 10,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7213,
+          "text": "ial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-fully fine-tuning the encoder drastically outperformed distributionformattingwheresymbolicdensityoverrides\nthefrozenvariant,indicatingthattask-specificadaptation linguisticpatterns.\nofattentionweightsisnecessaryforthisdomain.\n3.5 ComputationalCost\n3.4 ErrorAnalysis\nDeep learning models introduce significant overhead.\nTable2highlightsthetrade-offs.\nWe isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from the"
+        },
+        {
+          "chunk_index": 12,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7162,
+          "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
         }
       ]
     },
@@ -397,77 +397,77 @@
       "expected_answer": "The authors of the paper are Eneko Isturitz Sesma, Lander Jimenez Nadales and Unai Lalana Morales.",
       "source_doc": "PAN2025_Assignment_2.pdf",
       "source_passage": "Eneko Isturitz Sesma, Lander Jimenez Nadales Unai Lalana Morales",
-      "generated_answer": "The LLM took too long to respond. Please try a shorter question.",
+      "generated_answer": "Error communicating with the LLM service: 500 Server Error: Internal Server Error for url: http://llm:8080/completion",
       "sources": [
         {
           "chunk_index": 0,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.6722,
           "text": "Generative AI Authorship Verification:\nSparse vs. Dense Text Representations\nfor the PAN 2025 Voight-Kampff Task\nAssignment1–TextClassification\nEnekoIsturitzSesma,LanderJimenezNadales\nUnaiLalanaMorales\nFebruary2026\n1 Task & Dataset\nvectorsareobtainedbyaveragingallwordembeddings.\nClassifier: Logistic Regression with C tuned via grid\nThisworkaddressesthePAN2025Voight-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-"
         },
         {
           "chunk_index": 0,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6722,
-          "text": "Generative AI Authorship Verification:\nSparse vs. Dense Text Representations\nfor the PAN 2025 Voight-Kampff Task\nAssignment1–TextClassification\nEnekoIsturitzSesma,LanderJimenezNadales\nUnaiLalanaMorales\nFebruary2026\n1 Task & Dataset\nvectorsareobtainedbyaveragingallwordembeddings.\nClassifier: Logistic Regression with C tuned via grid\nThisworkaddressesthePAN2025Voight-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-"
-        },
-        {
-          "chunk_index": 0,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
-          "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6452,
-          "text": "Generative AI Authorship Verification:\nNeural Sequence Models for the PAN 2025 Voight-Kampff\nTask\nAssignment2–NeuralSequenceModels\nEnekoIsturitzSesma,LanderJimenezNadales&UnaiLalanaMorales\nMarch2026\n1 Introduction\n• Transformer(BERT):Wefine-tunethepre-trained\nbert-base-uncased model from Hugging-\nThisworkextendsourbaselinefromAssignment1for Face. The [CLS] token embedding is passed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learning"
-        },
-        {
-          "chunk_index": 0,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.6452,
           "text": "Generative AI Authorship Verification:\nNeural Sequence Models for the PAN 2025 Voight-Kampff\nTask\nAssignment2–NeuralSequenceModels\nEnekoIsturitzSesma,LanderJimenezNadales&UnaiLalanaMorales\nMarch2026\n1 Introduction\n• Transformer(BERT):Wefine-tunethepre-trained\nbert-base-uncased model from Hugging-\nThisworkextendsourbaselinefromAssignment1for Face. The [CLS] token embedding is passed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learning"
         },
         {
           "chunk_index": 12,
-          "doc_id": "515e8b19-a887-4133-ab99-4d0ee453fabf",
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
           "relevance_score": 0.6242,
           "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
         },
         {
           "chunk_index": 12,
-          "doc_id": "f2dfe451-11cc-4424-b47b-f22269892eba",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.618,
+          "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6063,
+          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
           "filename": "PAN2025_Assignment_2.pdf",
-          "relevance_score": 0.6242,
-          "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
+          "relevance_score": 0.603,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
         },
         {
-          "chunk_index": 12,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
+          "chunk_index": 11,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
-          "relevance_score": 0.618,
-          "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
+          "relevance_score": 0.5978,
+          "text": "e=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeaturesonthePAN2025authorshipverificationtask(+5.4ppcom-\nTop-10featuresextractedfromtheTF-IDF+LRmodelcoeffi- positescoreonthetestset),suggestingthatsemanticcontext\ncients: ismoreusefulthanrawtermfrequencyfordistinguishingAI\nfromhumanacademictext. BigramsimproveTF-IDFbeyond\nClass Toptokens unigrams(+1.7pp),providingincrementalbenefitthroughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodes"
         },
         {
-          "chunk_index": 12,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.618,
-          "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
+          "chunk_index": 10,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.5895,
+          "text": "ial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-fully fine-tuning the encoder drastically outperformed distributionformattingwheresymbolicdensityoverrides\nthefrozenvariant,indicatingthattask-specificadaptation linguisticpatterns.\nofattentionweightsisnecessaryforthisdomain.\n3.5 ComputationalCost\n3.4 ErrorAnalysis\nDeep learning models introduce significant overhead.\nTable2highlightsthetrade-offs.\nWe isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from the"
         },
         {
-          "chunk_index": 13,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6063,
-          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
+          "chunk_index": 9,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.5879,
+          "text": "igna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453both follow strict formal constraints when describing\nBERT Unfrozen(Fine-tuned) 0.9071\nmathematics,theneuralmodel’sdeeperrepresentation\nBidirectionalityintheLSTMyieldeda+0.0007improve- may over-rely on the technical content rather than the\nment,provingthataccessingfuturetokencontextisben- underlyinggenerativestyle,leadingtoamisclassification\neficial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-"
         },
         {
-          "chunk_index": 13,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6063,
-          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
+          "chunk_index": 14,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.5856,
+          "text": "writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,cessfully identified subtle, long-range stylistic depen- successfully overcoming complex domain-shift errors\ndencies. For instance, the systematic use of complex presentinourAssignment1baseline. However,training\nconnectivestructures(e.g.,\"Furthermore,basedonLD, an LSTM from scratch proved less competitive, con-\nwe propose...\" or \"Specifically, this model is equipped strainedbydatasetsizeandtrainingtime.\n2"
         }
       ]
     },
@@ -481,73 +481,393 @@
       "sources": [
         {
           "chunk_index": 2,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6786,
-          "text": "025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). Theoriginaldatasetcomprisedthousandsofentries,eachcontaining\nextensivedocuments. Amanualstratifiedsubsetwascreated Score= 1(cid:0) AUC+(1−Brier)+F +F +c@1 (cid:1)\n5 1 0.5u\nforthepresentstudyinordertoenhancedatamanageability\nandreducecomputationaltimeandresourcerequirements.Sub-\nwherec@1rewardsabstentionwhenthesystemisgenuinelyun-\nsequently,thedatasetwaspartitionedusingan80/20train–test\ncertain(uncertainband±0.05aroundθ=0.5)[2].Hyperparam-\nsplit,where80%ofthedatawasallocatedformodeltraining"
-        },
-        {
-          "chunk_index": 2,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.6786,
           "text": "025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). Theoriginaldatasetcomprisedthousandsofentries,eachcontaining\nextensivedocuments. Amanualstratifiedsubsetwascreated Score= 1(cid:0) AUC+(1−Brier)+F +F +c@1 (cid:1)\n5 1 0.5u\nforthepresentstudyinordertoenhancedatamanageability\nandreducecomputationaltimeandresourcerequirements.Sub-\nwherec@1rewardsabstentionwhenthesystemisgenuinelyun-\nsequently,thedatasetwaspartitionedusingan80/20train–test\ncertain(uncertainband±0.05aroundθ=0.5)[2].Hyperparam-\nsplit,where80%ofthedatawasallocatedformodeltraining"
         },
         {
           "chunk_index": 12,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6521,
-          "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
-        },
-        {
-          "chunk_index": 12,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.6521,
           "text": "ughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodesequation,additionally,exhibit, areconcentratedinhighlyspecialised,notation-richdomains\nwithin,notably,quad where AI and human writing converge. Future work should\nsrc(Human) displaystyle,show,see,ie, explorefine-tunedtransformerencoders(e.g.BERT)andsty-\nhence,use,therefore,different, lometricfeatures(sentence-lengthdistribution,function-word\nused,fig profiles)toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, References"
         },
         {
           "chunk_index": 5,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
           "relevance_score": 0.6477,
           "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
         },
         {
-          "chunk_index": 5,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "chunk_index": 1,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
-          "relevance_score": 0.6477,
-          "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
+          "relevance_score": 0.6425,
+          "text": "ght-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-dorffetal.[1].Thegoalisbinaryclassification:givenapassage\noftext,determinewhetheritwaswrittenbyahuman(src)or Evaluation protocol. All model selection uses 5-Fold\ngenerated/substantiallyeditedbyanAImodel(susp). Stratified Cross-Validation (StratifiedKFold,\nshuffle=True, random_state=42). Following the\nPAN2025officialscoringscheme,theprimaryoptimisation\nDataset. We use the official PAN 2025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). The"
         },
         {
           "chunk_index": 13,
-          "doc_id": "f2d14099-5f5d-4914-bd26-a8c39ac9f787",
-          "filename": "Fraudulent_Transaction_Detection.pdf",
-          "relevance_score": 0.6437,
-          "text": "nd facilitated collaborative analysis.\nFigure 1: MLflow dashboard showing multiple experiment runs\n3(a) XGBoost Feature Importance (b) TabNet Feature Importance\nFigure 2: Feature importance graphs\n7 Results and Model Comparison\nAcross all experiments, XGBoost consistently achieved higher PR-AUC, Precision, Recall and\nF1-score than TabNet, while also requiring significantly less training time and computational\nresources.\nTable 1: Model performance comparison\nModel PR-AUC Precision Recall F1-score\nXGBoost 0.98 1.00 0.96 0.98\nTabNet 0.98 0.98 0.95 0.96\n8 Threshold Optimization"
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.631,
+          "text": ")toaddressdomain-shiftfailures.\nInterpretation. TheAI-classfeatures(notably,additionally, Referencesthereby,exhibit)aremarksofAIoveruseofformalwording.\nMathematical notation tokens (geq, leq, quad) show AI ten- [1] J.Bevendorffetal.,OverviewofPAN2025:Voight-Kampff\ndencytodescribeequationsverbosely. Human-classfeatures GenerativeAIAuthorshipVerification,CLEF2025Work-\n(show,see,use,fig)showtheterse,referentialstyleofhuman ingNotes,2025.\nauthors.\n[2] A.Peñas&A.Rodrigo,ASimpleMeasuretoAssessNon-\nresponse,ACL2011.\n4.3 QualitativeFailureAnalysis"
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6224,
+          "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6216,
+          "text": "e=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeaturesonthePAN2025authorshipverificationtask(+5.4ppcom-\nTop-10featuresextractedfromtheTF-IDF+LRmodelcoeffi- positescoreonthetestset),suggestingthatsemanticcontext\ncients: ismoreusefulthanrawtermfrequencyfordistinguishingAI\nfromhumanacademictext. BigramsimproveTF-IDFbeyond\nClass Toptokens unigrams(+1.7pp),providingincrementalbenefitthroughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodes"
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6139,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
+        },
+        {
+          "chunk_index": 12,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6118,
+          "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
+        },
+        {
+          "chunk_index": 3,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.611,
+          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "question": "What was the data split por the task?",
+      "expected_answer": "The data split was 80% of the data for train and 20% for test.",
+      "source_doc": "PAN2025.pdf",
+      "source_passage": "Subsequently, the dataset was partitioned using an 80/20 train–test split, where 80% of the data was allocated for model training and 20% was reserved for final testing.",
+      "generated_answer": "The LLM took too long to respond. Please try a shorter question.",
+      "sources": [
+        {
+          "chunk_index": 3,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6707,
+          "text": "in(uncertainband±0.05aroundθ=0.5)[2].Hyperparam-\nsplit,where80%ofthedatawasallocatedformodeltrainingetergridsearchisperformedoverC ∈{0.01,0.1,1}(sparse)\nand20%wasreservedforfinaltesting.\nandC ∈{0.01,0.1,1,10}(dense),allviaGridSearchCV.\nSplit susp src\nReduceddataset 1,929 1,891\n3 Experiments & Results\nTrain(80%) 1,544 1,513\nTest(20%) 385 378\n3.1 N-gramAblation\nThe split was performed with stratify=y and\nrandom_state=42, guaranteeing reproducibility and\nModel Features CVScore\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 Methodology"
+        },
+        {
+          "chunk_index": 2,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6547,
+          "text": "025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). Theoriginaldatasetcomprisedthousandsofentries,eachcontaining\nextensivedocuments. Amanualstratifiedsubsetwascreated Score= 1(cid:0) AUC+(1−Brier)+F +F +c@1 (cid:1)\n5 1 0.5u\nforthepresentstudyinordertoenhancedatamanageability\nandreducecomputationaltimeandresourcerequirements.Sub-\nwherec@1rewardsabstentionwhenthesystemisgenuinelyun-\nsequently,thedatasetwaspartitionedusingan80/20train–test\ncertain(uncertainband±0.05aroundθ=0.5)[2].Hyperparam-\nsplit,where80%ofthedatawasallocatedformodeltraining"
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6266,
+          "text": "e=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeaturesonthePAN2025authorshipverificationtask(+5.4ppcom-\nTop-10featuresextractedfromtheTF-IDF+LRmodelcoeffi- positescoreonthetestset),suggestingthatsemanticcontext\ncients: ismoreusefulthanrawtermfrequencyfordistinguishingAI\nfromhumanacademictext. BigramsimproveTF-IDFbeyond\nClass Toptokens unigrams(+1.7pp),providingincrementalbenefitthroughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodes"
+        },
+        {
+          "chunk_index": 7,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6249,
+          "text": "seed=42)trainedonthetrainingsentences. Document representationislesssensitivetovocabularymismatch.\n14 Error Analysis\ndonotgeneralisetoscientificsub-disciplines,whereAI-\ngeneratedandhumantextsharethesamevocabularyand\n4.1 ConfusionMatrix(Sparse) jargon.\n2. “Multi-CoreProcessorSchedulingwithRespectto...” –\nThe confusion matrix for the best sparse model (TF-IDF bi-\nCause: formalcomputer-scienceterminology. Computer-\ngrams,C={best},testset)isshowninFigure1. Thedomi-\nsystempapersusedry,formaltextthatoverlapsstrongly\nnanterrorisFalseNegatives: AI-generatedtextsmisclassified"
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6179,
+          "text": "core\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 MethodologyAddingbigramsimprovesthecompositescoreby+1.7points,\nPreprocessing. Alltextislower-cased,non-alphabeticchar- confirmingthatshortphrasalpatterns(e.g.notably,geq,leq)\nactersareremoved,Englishstop-words(NLTK)arediscarded, arediscriminativecuesbetweenAIandhumantext.\nand tokens are lemmatised with WordNetLemmatizer.\nThisconstitutesthecleanconditionusedinallexperiments.\n3.2 Sparsevs.Dense\nFeature representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:"
         },
         {
           "chunk_index": 1,
-          "doc_id": "5fbb2a53-8733-4c7f-9505-64d8666d3ae6",
-          "filename": "PAN2025.pdf",
-          "relevance_score": 0.6425,
-          "text": "ght-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-dorffetal.[1].Thegoalisbinaryclassification:givenapassage\noftext,determinewhetheritwaswrittenbyahuman(src)or Evaluation protocol. All model selection uses 5-Fold\ngenerated/substantiallyeditedbyanAImodel(susp). Stratified Cross-Validation (StratifiedKFold,\nshuffle=True, random_state=42). Following the\nPAN2025officialscoringscheme,theprimaryoptimisation\nDataset. We use the official PAN 2025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). The"
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6112,
+          "text": "sed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learningsharedtask. Ourpreviousapproachreliedonsparse(TF- rate(2×10−5)withalinearscheduleandwarmup\nIDF)anddense(Word2Vec)textrepresentationspaired topreventcatastrophicforgetting.\nwithaLogisticRegressionclassifier,achievingastrong\nbaselinecompositescoreof0.910onthetestset.\n3 Experiments & Results\nInthisassignment,weimplementandevaluatetwoneu-\nralsequencearchitectures: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparison"
         },
         {
           "chunk_index": 1,
-          "doc_id": "263ab666-d038-4a59-943c-bc7b56bca1b5",
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
           "filename": "PAN2025.pdf",
-          "relevance_score": 0.6425,
+          "relevance_score": 0.6055,
           "text": "ght-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-dorffetal.[1].Thegoalisbinaryclassification:givenapassage\noftext,determinewhetheritwaswrittenbyahuman(src)or Evaluation protocol. All model selection uses 5-Fold\ngenerated/substantiallyeditedbyanAImodel(susp). Stratified Cross-Validation (StratifiedKFold,\nshuffle=True, random_state=42). Following the\nPAN2025officialscoringscheme,theprimaryoptimisation\nDataset. We use the official PAN 2025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). The"
         },
         {
-          "chunk_index": 20,
-          "doc_id": "f2d14099-5f5d-4914-bd26-a8c39ac9f787",
-          "filename": "Fraudulent_Transaction_Detection.pdf",
-          "relevance_score": 0.6424,
-          "text": "components and the\nreliability of the complete system in production.\n13 Monitoring and ObservabilityAproxywascreatedtoconnecttheRenderserverwithlocalPrometheusandGrafanainstances.\nAlthough this setup allowed us to monitor certain internal metrics, such as CPU usage, the\ncustom metrics described below were not accessible. Therefore, an additional simulation was\nconducted using a local API server.\n13.1 Data Drift Detection\nData drift is monitored using the Population Stability Index (PSI). Baseline distributions are"
+          "chunk_index": 12,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6037,
+          "text": "generated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthefixedexamplesinvolveshighlytechnical,denseabstracts While BERT delivers the highest accuracy, its deploy-\nsuchas: mentcostisimmense: itrequires3.5GBofVRAMand\ninferssignificantlyslowerthantheLogisticRegression\n• \"Pricing Variable Annuity Contracts with High- model. Thebaselineremainsthemostpragmaticchoice\nWaterMarkFeature...\" forresource-constrainedenvironments,whileBERTis\n• \"RadioMorphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\""
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.603,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
+        },
+        {
+          "chunk_index": 10,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6006,
+          "text": "names (“LSTM”, “Bi-Encoder”) may cause the LR to\nmisinterpretthesource,likelybecausesuchterminologyco-occurswithAI-generatedcontentinthetrainingdata.\nAllfivecasesinvolvedomainshiftorlexicalambiguity: con-\ntextswherestylisticmarkersofAIauthorshipcoincidewith\nhumanexpertwriting. Noneinvolvesarcasmornegation(the\ncorpus is academic), but obfuscation via highly specialised\nvocabularyistheprimarychallenge.\nFigure1: Confusionmatrix–Sparse(TF-IDFbigrams+LR)\nontestset. Truelabel: True=AI,False=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeatures"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "question": "Did adding bigrams improve the score?",
+      "expected_answer": "Yes, adding biframs improved the score by 1.7 points.",
+      "source_doc": "PAN2025.pdf",
+      "source_passage": "Adding bigrams improves the composite score by +1.7 points, confirming that short phrasal patterns (e.g. notably, geq, leq) are discriminative cues between AI and human text.",
+      "generated_answer": "The LLM took too long to respond. Please try a shorter question.",
+      "sources": [
+        {
+          "chunk_index": 5,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6571,
+          "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6347,
+          "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
+        },
+        {
+          "chunk_index": 3,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.628,
+          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6219,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
+        },
+        {
+          "chunk_index": 2,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6179,
+          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6179,
+          "text": "isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from theAssignment 1 baseline to understand their qualitative Model Params Train(s) Inf.(ex/s) GPU(MB)\nbehavior: LR+W2V ∼10K <10 VeryHigh 0\nLSTM 19,421,234 2130.51 534.52 ∼450\nBERT 109,483,778 9825.34 143.65 ∼3500\nFixedbyNeuralModels: TheBERTmodeldemon-\nstrated a superior ability to correctly classify AI-\nTable2: Computationalcostacrossarchitectures.\ngenerated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthe"
+        },
+        {
+          "chunk_index": 3,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6146,
+          "text": "in(uncertainband±0.05aroundθ=0.5)[2].Hyperparam-\nsplit,where80%ofthedatawasallocatedformodeltrainingetergridsearchisperformedoverC ∈{0.01,0.1,1}(sparse)\nand20%wasreservedforfinaltesting.\nandC ∈{0.01,0.1,1,10}(dense),allviaGridSearchCV.\nSplit susp src\nReduceddataset 1,929 1,891\n3 Experiments & Results\nTrain(80%) 1,544 1,513\nTest(20%) 385 378\n3.1 N-gramAblation\nThe split was performed with stratify=y and\nrandom_state=42, guaranteeing reproducibility and\nModel Features CVScore\nclassbalanceinbothpartitions.\nLR TF-IDFUnigrams 0.845\nLR TF-IDFBigrams(1,2) 0.862\n2 Methodology"
+        },
+        {
+          "chunk_index": 1,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6131,
+          "text": "ght-KampffGenera- search(C ∈{0.01,0.1,1,10}).\ntiveAIDetectionsharedtask(Subtask1),introducedinBeven-dorffetal.[1].Thegoalisbinaryclassification:givenapassage\noftext,determinewhetheritwaswrittenbyahuman(src)or Evaluation protocol. All model selection uses 5-Fold\ngenerated/substantiallyeditedbyanAImodel(susp). Stratified Cross-Validation (StratifiedKFold,\nshuffle=True, random_state=42). Following the\nPAN2025officialscoringscheme,theprimaryoptimisation\nDataset. We use the official PAN 2025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). The"
+        },
+        {
+          "chunk_index": 2,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6074,
+          "text": "025 training corpus re-\nmetricisacompositescore:\nleasedviaZenodo(OptionA–EstablishedSharedTask). Theoriginaldatasetcomprisedthousandsofentries,eachcontaining\nextensivedocuments. Amanualstratifiedsubsetwascreated Score= 1(cid:0) AUC+(1−Brier)+F +F +c@1 (cid:1)\n5 1 0.5u\nforthepresentstudyinordertoenhancedatamanageability\nandreducecomputationaltimeandresourcerequirements.Sub-\nwherec@1rewardsabstentionwhenthesystemisgenuinelyun-\nsequently,thedatasetwaspartitionedusingan80/20train–test\ncertain(uncertainband±0.05aroundθ=0.5)[2].Hyperparam-\nsplit,where80%ofthedatawasallocatedformodeltraining"
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6066,
+          "text": "e=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeaturesonthePAN2025authorshipverificationtask(+5.4ppcom-\nTop-10featuresextractedfromtheTF-IDF+LRmodelcoeffi- positescoreonthetestset),suggestingthatsemanticcontext\ncients: ismoreusefulthanrawtermfrequencyfordistinguishingAI\nfromhumanacademictext. BigramsimproveTF-IDFbeyond\nClass Toptokens unigrams(+1.7pp),providingincrementalbenefitthroughcol-\nsusp(AI) geq,expressed,thereby,leq, locationalpatterns. Erroranalysisrevealsthatfailuremodes"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "question": "What was the architecture of the tested LSTM?",
+      "expected_answer": "The LSTM had an embedding layer of dimension 100, a Long Short-Term Memory network (hidden_dim=128), and a fully connected classification head.",
+      "source_doc": "PAN2025_Assignment_2.pdf",
+      "source_passage": "Recurrent Model (LSTM): A custom PyTorch implementation featuring an embedding layer (dim=100), a Long Short-Term Memory network (hidden_dim=128), and a fully connected classification head.",
+      "generated_answer": "The LLM took too long to respond. Please try a shorter question.",
+      "sources": [
+        {
+          "chunk_index": 5,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7296,
+          "text": "top- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT modeldemonstrates strong performance even at lower data\nNeuralArchitectures. Weimplementtwodistinctneu-\nregimes(25%)duetoitspre-trainedknowledge. Con-\nralparadigms:\nversely, the LSTM requires significantly more data to\napproachbertperformance,confirmingthattrainingre-\n• Recurrent Model (LSTM): A custom PyTorch\ncurrentmodelsfromscratchisdata-hungry.\nimplementation featuring an embedding layer\n(dim=100),aLongShort-TermMemorynetwork\n(hidden_dim=128),andafullyconnectedclas-\n3.3 AblationStudies"
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7127,
+          "text": "isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from theAssignment 1 baseline to understand their qualitative Model Params Train(s) Inf.(ex/s) GPU(MB)\nbehavior: LR+W2V ∼10K <10 VeryHigh 0\nLSTM 19,421,234 2130.51 534.52 ∼450\nBERT 109,483,778 9825.34 143.65 ∼3500\nFixedbyNeuralModels: TheBERTmodeldemon-\nstrated a superior ability to correctly classify AI-\nTable2: Computationalcostacrossarchitectures.\ngenerated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthe"
+        },
+        {
+          "chunk_index": 8,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7048,
+          "text": "malcontrol...\"\n(specificallytheSIRmodelequations).\n• \"LinearBoltzmann-likeequation... describingnon-Figure1: Performancevs. TrainingSizeforBaseline,\nclassicalparticletransport...\"\nLSTM,andBERT.\nTheintroductionoftheseerrorssuggestsaspecific\"brit-\ntleness\"inthetransformermodelwhenfacedwithLATEX-\nModel Configuration ValScore heavycontentandsymboliclogic. Inthesesamples,the\npresence of equations (e.g., S˙(t),βI(t)) and rigorous\nLSTM Unidirectional 0.8339\nvariabledefinitionsseemsto\"mask\"thestylisticsigna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453"
+        },
+        {
+          "chunk_index": 14,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6975,
+          "text": "writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,cessfully identified subtle, long-range stylistic depen- successfully overcoming complex domain-shift errors\ndencies. For instance, the systematic use of complex presentinourAssignment1baseline. However,training\nconnectivestructures(e.g.,\"Furthermore,basedonLD, an LSTM from scratch proved less competitive, con-\nwe propose...\" or \"Specifically, this model is equipped strainedbydatasetsizeandtrainingtime.\n2"
+        },
+        {
+          "chunk_index": 2,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6842,
+          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
+        },
+        {
+          "chunk_index": 1,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6768,
+          "text": "sed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learningsharedtask. Ourpreviousapproachreliedonsparse(TF- rate(2×10−5)withalinearscheduleandwarmup\nIDF)anddense(Word2Vec)textrepresentationspaired topreventcatastrophicforgetting.\nwithaLogisticRegressionclassifier,achievingastrong\nbaselinecompositescoreof0.910onthetestset.\n3 Experiments & Results\nInthisassignment,weimplementandevaluatetwoneu-\nralsequencearchitectures: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparison"
+        },
+        {
+          "chunk_index": 9,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6607,
+          "text": "thequalitativefailureanalysis.\ncalcontentconfusesthemodel:bothAIandhumanswrite\nwithsimilarformalism.4. “Hideittoseeitbetter: arobustsetuptopr...” –Cause:\ncreative/non-standardtitleandabstractstyle. Theinfor-\nmal,intentionallycatchylanguageofthehumanauthor\nproducesfeaturevectorsatypicalofthetrainingdistribu-\ntion,causingmisclassification.\n5. “ABi-EncoderLSTMModelForLearningUnstruc-\ntured...” –Cause: mixofdeep-learningjargonandcom-\npressedwriting. Thepresenceofabbreviationsandmodel\nnames (“LSTM”, “Bi-Encoder”) may cause the LR to\nmisinterpretthesource,likelybecausesuchterminology"
+        },
+        {
+          "chunk_index": 10,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.657,
+          "text": "names (“LSTM”, “Bi-Encoder”) may cause the LR to\nmisinterpretthesource,likelybecausesuchterminologyco-occurswithAI-generatedcontentinthetrainingdata.\nAllfivecasesinvolvedomainshiftorlexicalambiguity: con-\ntextswherestylisticmarkersofAIauthorshipcoincidewith\nhumanexpertwriting. Noneinvolvesarcasmornegation(the\ncorpus is academic), but obfuscation via highly specialised\nvocabularyistheprimarychallenge.\nFigure1: Confusionmatrix–Sparse(TF-IDFbigrams+LR)\nontestset. Truelabel: True=AI,False=human.\n5 Conclusions\nDenseWord2VecrepresentationsoutperformsparseTF-IDF\n4.2 DiscriminativeFeatures"
+        },
+        {
+          "chunk_index": 3,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.6562,
+          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
+        },
+        {
+          "chunk_index": 5,
+          "doc_id": "a53c6dea-29fa-4de7-bacb-5781cceca6a5",
+          "filename": "PAN2025.pdf",
+          "relevance_score": 0.6499,
+          "text": "ure representations. Two complementary paradigms\nRepresentation Model CVScore TestScore\narecompared:TF-IDF(1,2) LR 0.862 0.856\n• Sparse (TF-IDF). Unigrams n=(1,1) and bigrams Word2Vec(avg) LR 0.879 0.910\nn=(1,2) with min_df=3, max_df=0.9 and\nmax_features=5000 (bigram model only to Dense embeddings obtain a +5.4points absolute advantage\nprevent excessive memory consumption). Classifier: on the held-out test set. The in-domain Word2Vec model\nLogisticRegressionwithregularisationstrengthC tuned capturessemanticregularitiesthatTF-IDFcannotencode(e.g."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "question": "How much data did the LSTM need to reach bert performance?",
+      "expected_answer": "The LSTM requires significantly more data to approach bert performance",
+      "source_doc": "PAN2025_Assignment_2.pdf",
+      "source_passage": "Conversely, the LSTM requires significantly more data to approach bert performance, confirming that training recurrent models from scratch is data-hungry.",
+      "generated_answer": "The LLM took too long to respond. Please try a shorter question.",
+      "sources": [
+        {
+          "chunk_index": 5,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.8466,
+          "text": "top- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT modeldemonstrates strong performance even at lower data\nNeuralArchitectures. Weimplementtwodistinctneu-\nregimes(25%)duetoitspre-trainedknowledge. Con-\nralparadigms:\nversely, the LSTM requires significantly more data to\napproachbertperformance,confirmingthattrainingre-\n• Recurrent Model (LSTM): A custom PyTorch\ncurrentmodelsfromscratchisdata-hungry.\nimplementation featuring an embedding layer\n(dim=100),aLongShort-TermMemorynetwork\n(hidden_dim=128),andafullyconnectedclas-\n3.3 AblationStudies"
+        },
+        {
+          "chunk_index": 3,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.8038,
+          "text": "CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -meaningfulperformancegains. LSTM(fromscratch) 0.8419 0.8382\nBERT(fine-tuned) 0.9036 0.8281\n2 Methodology\nTable1: Overallperformancecomparisononthecom-\npositemetric.\nDataset&Preprocessing. Forthisassignment,asbig-\ngermodelsarebeingtrained,wedecidedtousethecom-\nItcanbeobservedhowbothBERTandtheLSTMmodels\npletedatasetincreasingthenumberofexamples.Inorder\neasilyoutperformedthebaselinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore."
+        },
+        {
+          "chunk_index": 2,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7844,
+          "text": "es: acustomRecurrentNeural\nNetwork(LSTM)trainedfromscratch,andafine-tuned 3.1 ArchitectureComparisonTransformer(bert-base-uncased). Werigorously\nTable 1 details the direct comparison between our As-\nmaintainthesamedatasetsplit,preprocessingconstraints,\nsignment1baselineandthetwoneuralarchitectures.\nandcompositeevaluationmetric(combiningAUC,Brier\nscore, F1, F0.5u, and c@1) to ensure a direct and fair\ncomparison, evaluating whether the added complexity Model CVScore TestScore\nand computational cost of deep neural models yield\nLR+Word2Vec(Baseline) 0.7724 -"
+        },
+        {
+          "chunk_index": 14,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7654,
+          "text": "writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,cessfully identified subtle, long-range stylistic depen- successfully overcoming complex domain-shift errors\ndencies. For instance, the systematic use of complex presentinourAssignment1baseline. However,training\nconnectivestructures(e.g.,\"Furthermore,basedonLD, an LSTM from scratch proved less competitive, con-\nwe propose...\" or \"Specifically, this model is equipped strainedbydatasetsizeandtrainingtime.\n2"
+        },
+        {
+          "chunk_index": 11,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7652,
+          "text": "isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from theAssignment 1 baseline to understand their qualitative Model Params Train(s) Inf.(ex/s) GPU(MB)\nbehavior: LR+W2V ∼10K <10 VeryHigh 0\nLSTM 19,421,234 2130.51 534.52 ∼450\nBERT 109,483,778 9825.34 143.65 ∼3500\nFixedbyNeuralModels: TheBERTmodeldemon-\nstrated a superior ability to correctly classify AI-\nTable2: Computationalcostacrossarchitectures.\ngenerated (susp) passages that the baseline misclas-\nsifiedashuman-written. Akeypatternobservedinthe"
+        },
+        {
+          "chunk_index": 4,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7299,
+          "text": "elinemodel,withBERTeven\ntobeabletohandleallthedata,wedecidedtotruncate\nachievingover0.9intheCVscore.thetextlenghthofeachexample,insteadofreducingthe\nnumberofexamplesasinAssignment1. Wepreserve\nthe80/20train-testsplitasinAssignment1,containing 3.2 LearningCurveAnalysis\nacademictextclassifiedashuman-written(src)orAI-\ngenerated(susp). Textislowercased,lemmatised,and Tounderstanddataefficiency, modelsweretrainedon\nstripped of non-alphabetic characters and NLTK stop- 25%,50%,75%,and100%ofthetrainingdata.\nwords.\nAs observed in Figure 1, the fine-tuned BERT model"
+        },
+        {
+          "chunk_index": 13,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7291,
+          "text": "orphing: towardsafastcomputationof idealwhenaccuracyisparamountandhardwareallows.\ntheradiosignal...\"• \"UnsupervisedLocalDiscriminationforMedical\n4 Conclusions\nImages...\"\nWhile the baseline likely struggled with these due to The transition from sparse/dense linear baselines to\nthepresenceofdomain-specificjargon(finance, astro- neuralsequencemodelsrevealsaclassicperformance-\nphysics,medicalimaging)thatoverlapswithhumanaca- efficiency trade-off. Fine-tuning a pre-trained Trans-\ndemic writing, BERT’s self-attention mechanism suc- former (BERT) yields the highest classification score,"
+        },
+        {
+          "chunk_index": 10,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7244,
+          "text": "ial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-fully fine-tuning the encoder drastically outperformed distributionformattingwheresymbolicdensityoverrides\nthefrozenvariant,indicatingthattask-specificadaptation linguisticpatterns.\nofattentionweightsisnecessaryforthisdomain.\n3.5 ComputationalCost\n3.4 ErrorAnalysis\nDeep learning models introduce significant overhead.\nTable2highlightsthetrade-offs.\nWe isolated test examples where the neural models\n(specifically the fine-tuned BERT) diverged from the"
+        },
+        {
+          "chunk_index": 9,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.7138,
+          "text": "igna-\nLSTM Bidirectional 0.8346\ntureoftheAI.BecausehumanexpertsandAImodels\nBERT FrozenEncoder 0.7453both follow strict formal constraints when describing\nBERT Unfrozen(Fine-tuned) 0.9071\nmathematics,theneuralmodel’sdeeperrepresentation\nBidirectionalityintheLSTMyieldeda+0.0007improve- may over-rely on the technical content rather than the\nment,provingthataccessingfuturetokencontextisben- underlyinggenerativestyle,leadingtoamisclassification\neficial for identifying AI stylistic markers. For BERT, ashuman(src). Thishighlightsalimitationinout-of-"
+        },
+        {
+          "chunk_index": 0,
+          "doc_id": "55da09f3-ba5c-4c71-951c-2148a426c285",
+          "filename": "PAN2025_Assignment_2.pdf",
+          "relevance_score": 0.694,
+          "text": "Generative AI Authorship Verification:\nNeural Sequence Models for the PAN 2025 Voight-Kampff\nTask\nAssignment2–NeuralSequenceModels\nEnekoIsturitzSesma,LanderJimenezNadales&UnaiLalanaMorales\nMarch2026\n1 Introduction\n• Transformer(BERT):Wefine-tunethepre-trained\nbert-base-uncased model from Hugging-\nThisworkextendsourbaselinefromAssignment1for Face. The [CLS] token embedding is passed to\nthePAN2025Voight-KampffGenerativeAIDetection a classification head. We apply a lower learning"
         }
       ]
     }
